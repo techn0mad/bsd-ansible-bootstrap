@@ -133,7 +133,8 @@ From a checkout of this repository on the controller — not on the
 target:
 
 ```sh
-sh lib/controller-test.sh -a 192.168.1.88
+ssh-keyscan 192.168.1.88 >> ~/.ssh/known_hosts  # Only needed for first connection with target
+sh lib/controller-test.sh -a 192.168.1.88  # Use your own target IP/hostname
 ```
 
 Expect `10 passed, 0 failed`. This runs the checks the engine cannot
@@ -496,7 +497,8 @@ nothing in it is OS-specific, and the become method and interpreter path
 are options rather than constants.
 
 ```sh
-lib/controller-test.sh 192.168.1.87
+ssh-keyscan 192.168.1.87 >> ~/.ssh/known_hosts  # Only needed for first connection with target
+lib/controller-test.sh 192.168.1.87  # Use your own target IP/hostname
 ```
 
 The sample below is from the FreeBSD guest, run with `-a`; the shape is
